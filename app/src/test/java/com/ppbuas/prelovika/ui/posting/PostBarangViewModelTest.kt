@@ -162,4 +162,16 @@ class PostBarangViewModelTest {
         assertNull(state.hasilValidasi.errorHarga)
         assertTrue(state.berhasil)
     }
+    @Test
+    fun statusSudahDitangani_membersihkanPesanDanStatusBerhasil() = runTest(dispatcher) {
+        val vm = buatViewModel(FakeBarangRepository())
+        vm.kirimValid()
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.berhasil)
+
+        vm.statusSudahDitangani()
+
+        assertFalse(vm.uiState.value.berhasil)
+        assertNull(vm.uiState.value.pesanError)
+    }
 }

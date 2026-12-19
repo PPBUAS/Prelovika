@@ -64,4 +64,8 @@ class PostBarangViewModel(
                 }
         }
     }
+    fun statusSudahDitangani() {
+        _uiState.value = _uiState.value.copy(pesanError = null, berhasil = false)
+    }
+
 }
