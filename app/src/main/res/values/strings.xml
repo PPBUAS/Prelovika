@@ -1,3 +1,23 @@
 <resources>
     <string name="app_name">Prelovika</string>
+    <string name="posting_label_judul">Judul barang</string>
+    <string name="posting_label_deskripsi">Deskripsi</string>
+    <string name="posting_label_harga">Harga</string>
+    <string name="posting_label_kategori">Kategori</string>
+    <string name="posting_label_kondisi">Kondisi</string>
+    <string name="posting_tombol">Posting</string>
+
+    <string-array name="daftar_kategori">
+        <item>Buku dan Alat Kuliah</item>
+        <item>Elektronik</item>
+        <item>Perabot Kos</item>
+        <item>Pakaian</item>
+        <item>Lainnya</item>
+    </string-array>
+
+    <string-array name="daftar_kondisi">
+        <item>Seperti baru</item>
+        <item>Bekas, baik</item>
+        <item>Bekas, ada cacat</item>
+    </string-array>
 </resources>
