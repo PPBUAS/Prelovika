@@ -12,8 +12,33 @@ class AuthValidatorTest {
     }
 
     @Test
+    fun nama_1_karakter_ditolak() {
+        assertEquals("Nama minimal 2 karakter", AuthValidator.validasiNama("a"))
+    }
+
+    @Test
+    fun nama_2_karakter_lolos() {
+        assertNull(AuthValidator.validasiNama("ab"))
+    }
+
+    @Test
     fun nama_terisi_lolos() {
         assertNull(AuthValidator.validasiNama("Fadil"))
+    }
+
+    @Test
+    fun nama_40_karakter_lolos() {
+        assertNull(AuthValidator.validasiNama("a".repeat(40)))
+    }
+
+    @Test
+    fun nama_41_karakter_ditolak() {
+        assertEquals("Nama maksimal 40 karakter", AuthValidator.validasiNama("a".repeat(41)))
+    }
+
+    @Test
+    fun nama_dihitung_setelah_spasi_di_ujung_dibuang() {
+        assertEquals("Nama minimal 2 karakter", AuthValidator.validasiNama("  a  "))
     }
 
     @Test

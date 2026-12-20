@@ -2,6 +2,8 @@ package com.ppbuas.prelovika.domain
 
 object AuthValidator {
 
+    const val PANJANG_MIN_NAMA = 2
+    const val PANJANG_MAKS_NAMA = 40
     const val PANJANG_MIN_PASSWORD = 6
 
     private val POLA_EMAIL =
@@ -9,8 +11,15 @@ object AuthValidator {
 
     // Setiap fungsi mengembalikan pesan error, atau null kalau isiannya sudah benar.
 
-    fun validasiNama(nama: String): String? =
-        if (nama.isBlank()) "Nama wajib diisi" else null
+    fun validasiNama(nama: String): String? {
+        val bersih = nama.trim()
+        return when {
+            bersih.isEmpty() -> "Nama wajib diisi"
+            bersih.length < PANJANG_MIN_NAMA -> "Nama minimal $PANJANG_MIN_NAMA karakter"
+            bersih.length > PANJANG_MAKS_NAMA -> "Nama maksimal $PANJANG_MAKS_NAMA karakter"
+            else -> null
+        }
+    }
 
     fun validasiEmail(email: String): String? {
         val bersih = email.trim()
