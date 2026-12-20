@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_daftar_judul">Daftar</string>
+    <string name="auth_daftar_subjudul">Buat akun untuk mulai jual beli barang preloved sesama mahasiswa UIKA.</string>
+    <string name="auth_label_nama">Nama lengkap</string>
+    <string name="auth_label_email">Email</string>
+    <string name="auth_label_password">Password</string>
+    <string name="auth_label_konfirmasi">Konfirmasi password</string>
+    <string name="auth_bantuan_password">Minimal 6 karakter</string>
+    <string name="auth_tombol_daftar">Daftar</string>
+    <string name="auth_pindah_masuk">Sudah punya akun? Masuk</string>
+</resources>
