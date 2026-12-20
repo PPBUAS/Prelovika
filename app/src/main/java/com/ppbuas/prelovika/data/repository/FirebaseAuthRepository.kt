@@ -1,5 +1,6 @@
 package com.ppbuas.prelovika.data.repository
 
+import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.UserProfileChangeRequest
@@ -29,6 +30,7 @@ class FirebaseAuthRepository(
             // Salinan di Firestore sifatnya pelengkap. Nama utama tersimpan di akun Firebase Auth,
             // jadi kegagalan menyimpan di sini tidak membatalkan pendaftaran.
             runCatching { koleksi.document(user.uid).set(pengguna).await() }
+                .onFailure { Log.w(TAG, "Gagal menyimpan profil pengguna ke Firestore", it) }
             pengguna
         }
 
@@ -45,7 +47,12 @@ class FirebaseAuthRepository(
 
     private fun FirebaseUser.keModel() = Pengguna(
         uid = uid,
-        nama = displayName.orEmpty(),
+        nama = displayName?.takeIf { it.isNotBlank() } ?: NAMA_CADANGAN,
         email = email.orEmpty()
     )
+
+    private companion object {
+        const val TAG = "FirebaseAuthRepository"
+        const val NAMA_CADANGAN = "Pengguna"
+    }
 }
