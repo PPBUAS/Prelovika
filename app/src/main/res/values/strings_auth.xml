@@ -9,4 +9,5 @@
     <string name="auth_bantuan_password">Minimal 6 karakter</string>
     <string name="auth_tombol_daftar">Daftar</string>
     <string name="auth_pindah_masuk">Sudah punya akun? Masuk</string>
+    <string name="auth_memuat">Memuat</string>
 </resources>
