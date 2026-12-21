@@ -12,8 +12,12 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            // Sertakan tinggi keyboard (ime) supaya isi layar menyempit saat keyboard muncul
+            // dan bisa digeser, bukan tertutup keyboard.
+            val ruang = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+            )
+            v.setPadding(ruang.left, ruang.top, ruang.right, ruang.bottom)
             insets
         }
     }
