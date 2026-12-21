@@ -93,4 +93,14 @@ class AuthValidatorTest {
     fun konfirmasi_sama_lolos() {
         assertNull(AuthValidator.validasiKonfirmasi("abc123", "abc123"))
     }
+
+    @Test
+    fun passwordMasuk_kosong_ditolak() {
+        assertEquals("Password wajib diisi", AuthValidator.validasiPasswordMasuk(""))
+    }
+
+    @Test
+    fun passwordMasuk_pendekTetapLolos() {
+        assertNull(AuthValidator.validasiPasswordMasuk("abc"))
+    }
 }
