@@ -213,4 +213,41 @@ class AuthViewModelTest {
         vm.keluar()
         assertFalse(vm.sudahMasuk())
     }
+
+    @Test
+    fun masuk_passwordKosong_errorPasswordDanRepositoryTidakDipanggil() = runTest(dispatcher) {
+        val repo = FakeAuthRepository()
+        val vm = AuthViewModel(repo)
+
+        vm.masuk("fadil@gmail.com", "")
+        advanceUntilIdle()
+
+        assertEquals("Password wajib diisi", vm.uiState.value.errorPassword)
+        assertEquals(0, repo.jumlahPanggilan)
+    }
+
+    @Test
+    fun masuk_passwordPendek_tetapDiteruskanKeRepository() = runTest(dispatcher) {
+        val repo = FakeAuthRepository()
+        val vm = AuthViewModel(repo)
+
+        vm.masuk("fadil@gmail.com", "abc")
+        advanceUntilIdle()
+
+        assertNull(vm.uiState.value.errorPassword)
+        assertEquals(1, repo.jumlahPanggilan)
+    }
+
+    @Test
+    fun statusSudahDitangani_membersihkanBerhasilSetelahSukses() = runTest(dispatcher) {
+        val vm = AuthViewModel(FakeAuthRepository())
+
+        vm.masuk("fadil@gmail.com", "abc123")
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.berhasil)
+
+        vm.statusSudahDitangani()
+
+        assertFalse(vm.uiState.value.berhasil)
+    }
 }

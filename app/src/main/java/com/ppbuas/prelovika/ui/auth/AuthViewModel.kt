@@ -60,7 +60,7 @@ class AuthViewModel(
 
         val hasilCek = AuthUiState(
             errorEmail = AuthValidator.validasiEmail(email),
-            errorPassword = AuthValidator.validasiPassword(password)
+            errorPassword = AuthValidator.validasiPasswordMasuk(password)
         )
         if (hasilCek.adaErrorIsian) {
             _uiState.value = hasilCek

@@ -37,6 +37,10 @@ object AuthValidator {
         else -> null
     }
 
+    // Saat masuk cukup memastikan password terisi. Batas panjang hanya berlaku saat daftar.
+    fun validasiPasswordMasuk(password: String): String? =
+        if (password.isEmpty()) "Password wajib diisi" else null
+
     fun validasiKonfirmasi(password: String, konfirmasi: String): String? =
         if (password != konfirmasi) "Konfirmasi password tidak sama" else null
 }
