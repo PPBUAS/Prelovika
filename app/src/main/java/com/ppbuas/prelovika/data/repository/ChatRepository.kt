@@ -22,5 +22,9 @@ interface ChatRepository {
     // Flow berhenti dengan error kalau Firestore menolak atau gagal.
     fun amatiPesan(percakapanId: String): Flow<List<Pesan>>
 
+    // Mengambil satu percakapan lewat id-nya, misalnya untuk header layar chat
+    // (nama lawan bicara dan judul barang).
+    suspend fun ambilPercakapan(percakapanId: String): Result<Percakapan>
+
     suspend fun kirimPesan(percakapanId: String, pengirimId: String, isi: String): Result<Unit>
 }

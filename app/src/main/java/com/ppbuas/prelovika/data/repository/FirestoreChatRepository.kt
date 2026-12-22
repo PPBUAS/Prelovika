@@ -48,6 +48,12 @@ class FirestoreChatRepository(
         baru
     }
 
+    override suspend fun ambilPercakapan(percakapanId: String): Result<Percakapan> = runCatching {
+        val doc = koleksi.document(percakapanId).get().await()
+        doc.toObject(Percakapan::class.java)?.copy(id = doc.id)
+            ?: throw NoSuchElementException("Percakapan tidak ditemukan")
+    }
+
     override fun amatiPercakapanSaya(penggunaId: String): Flow<List<Percakapan>> = callbackFlow {
         val pendengar = koleksi
             .whereArrayContains("pesertaIds", penggunaId)
