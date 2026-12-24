@@ -8,7 +8,7 @@
     <fragment
         android:id="@+id/loginFragment"
         android:name="com.ppbuas.prelovika.ui.auth.LoginFragment"
-        android:label="Masuk"
+        android:label="@string/label_masuk"
         tools:layout="@layout/fragment_login">
         <action
             android:id="@+id/action_login_to_register"
@@ -23,7 +23,7 @@
     <fragment
         android:id="@+id/registerFragment"
         android:name="com.ppbuas.prelovika.ui.auth.RegisterFragment"
-        android:label="Daftar"
+        android:label="@string/label_daftar"
         tools:layout="@layout/fragment_register">
         <action
             android:id="@+id/action_register_to_posting"
@@ -35,7 +35,7 @@
     <fragment
         android:id="@+id/postBarangFragment"
         android:name="com.ppbuas.prelovika.ui.posting.PostBarangFragment"
-        android:label="Posting Barang"
+        android:label="@string/label_posting_barang"
         tools:layout="@layout/fragment_post_barang" />
 
 </navigation>

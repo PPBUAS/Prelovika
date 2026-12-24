@@ -1,11 +1,14 @@
 package com.ppbuas.prelovika.ui.auth
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -44,6 +47,9 @@ class LoginFragment : Fragment() {
             return
         }
 
+        binding.etEmail.doAfterTextChanged { binding.tilEmail.error = null }
+        binding.etPassword.doAfterTextChanged { binding.tilPassword.error = null }
+
         binding.btnMasuk.setOnClickListener { kirim() }
         binding.etPassword.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
@@ -64,7 +70,13 @@ class LoginFragment : Fragment() {
         }
     }
 
+    private fun sembunyikanKeyboard() {
+        val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+        imm?.hideSoftInputFromWindow(requireView().windowToken, 0)
+    }
+
     private fun kirim() {
+        sembunyikanKeyboard()
         viewModel.masuk(
             email = binding.etEmail.text.toString(),
             password = binding.etPassword.text.toString()
