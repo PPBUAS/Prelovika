@@ -62,7 +62,10 @@ service cloud.firestore {
       allow update: if masuk()
           && request.auth.uid in resource.data.pesertaIds
           && request.resource.data.diff(resource.data).affectedKeys()
-              .hasOnly(['pesanTerakhir', 'waktuPesanTerakhir']);
+              .hasOnly(['pesanTerakhir', 'waktuPesanTerakhir'])
+          && request.resource.data.pesanTerakhir is string
+          && request.resource.data.pesanTerakhir.size() <= 1000
+          && request.resource.data.waktuPesanTerakhir is number;
       allow delete: if false;
 
       match /pesan/{pesanId} {
@@ -77,6 +80,7 @@ service cloud.firestore {
             && request.resource.data.isi is string
             && request.resource.data.isi.size() > 0
             && request.resource.data.isi.size() <= 1000
+            && request.resource.data.keys().hasOnly(['id', 'pengirimId', 'isi', 'dibuatPada'])
             && request.resource.data.dibuatPada is number;
         allow update, delete: if false;
       }
