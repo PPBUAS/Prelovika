@@ -1,0 +1,89 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function masuk() {
+      return request.auth != null;
+    }
+
+    function pemilik(uid) {
+      return masuk() && request.auth.uid == uid;
+    }
+
+    function barangValid(data) {
+      return data.judul is string && data.judul.size() > 0
+          && data.harga is number && data.harga > 0
+          && data.status in ['tersedia', 'terjual'];
+    }
+
+    // Data akun berisi email, jadi hanya pemilik yang boleh melihatnya.
+    match /pengguna/{uid} {
+      allow get: if pemilik(uid);
+      allow create, update: if pemilik(uid) && request.resource.data.uid == uid;
+      allow delete: if false;
+    }
+
+    // Semua pengguna yang sudah login boleh melihat barang.
+    // Hanya penjualnya yang boleh membuat, mengubah, dan menghapus.
+    match /barang/{barangId} {
+      allow read: if masuk();
+      allow create: if masuk()
+          && request.resource.data.penjualId == request.auth.uid
+          && request.resource.data.status == 'tersedia'
+          && barangValid(request.resource.data);
+      allow update: if masuk()
+          && resource.data.penjualId == request.auth.uid
+          && request.resource.data.penjualId == resource.data.penjualId
+          && barangValid(request.resource.data);
+      allow delete: if masuk() && resource.data.penjualId == request.auth.uid;
+    }
+
+    // Percakapan: hanya dua peserta (pesertaIds) yang boleh mengaksesnya.
+    match /percakapan/{pid} {
+      // resource == null: percakapan belum ada. Aplikasi mengecek dulu sebelum membuat baru.
+      allow get: if masuk()
+          && (resource == null || request.auth.uid in resource.data.pesertaIds);
+      allow list: if masuk() && request.auth.uid in resource.data.pesertaIds;
+
+      allow create: if masuk()
+          && request.resource.data.pembeliId == request.auth.uid
+          && request.resource.data.penjualId != request.auth.uid
+          && request.resource.data.pesertaIds.size() == 2
+          && request.auth.uid in request.resource.data.pesertaIds
+          && request.resource.data.penjualId in request.resource.data.pesertaIds
+          && pid == request.resource.data.barangId + '_' + request.auth.uid
+          && get(/databases/$(database)/documents/barang/$(request.resource.data.barangId)).data.penjualId
+              == request.resource.data.penjualId
+          && get(/databases/$(database)/documents/barang/$(request.resource.data.barangId)).data.status
+              == 'tersedia';
+
+      // Peserta hanya boleh memperbarui ringkasan pesan terakhir.
+      allow update: if masuk()
+          && request.auth.uid in resource.data.pesertaIds
+          && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['pesanTerakhir', 'waktuPesanTerakhir'])
+          && request.resource.data.pesanTerakhir is string
+          && request.resource.data.pesanTerakhir.size() <= 1000
+          && request.resource.data.waktuPesanTerakhir is number;
+      allow delete: if false;
+
+      match /pesan/{pesanId} {
+        function pesertaPercakapan() {
+          return request.auth.uid in
+              get(/databases/$(database)/documents/percakapan/$(pid)).data.pesertaIds;
+        }
+
+        allow read: if masuk() && pesertaPercakapan();
+        allow create: if masuk() && pesertaPercakapan()
+            && request.resource.data.pengirimId == request.auth.uid
+            && request.resource.data.isi is string
+            && request.resource.data.isi.size() > 0
+            && request.resource.data.isi.size() <= 1000
+            && request.resource.data.keys().hasOnly(['id', 'pengirimId', 'isi', 'dibuatPada'])
+            && request.resource.data.dibuatPada is number;
+        allow update, delete: if false;
+      }
+    }
+  }
+}
