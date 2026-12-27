@@ -3,4 +3,9 @@
     <string name="label_masuk">Masuk</string>
     <string name="label_daftar">Daftar</string>
     <string name="label_posting_barang">Posting Barang</string>
+    <string name="menu_keluar">Keluar</string>
+    <string name="keluar_judul">Keluar dari akun?</string>
+    <string name="keluar_pesan">Kamu perlu masuk lagi untuk memakai aplikasi.</string>
+    <string name="keluar_ya">Keluar</string>
+    <string name="keluar_batal">Batal</string>
 </resources>
