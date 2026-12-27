@@ -15,6 +15,8 @@ data class HasilValidasi(
 
 object BarangValidator {
 
+    const val HARGA_MAKS = 100_000_000L
+
     fun validasi(
         judul: String,
         deskripsi: String,
@@ -34,6 +36,7 @@ object BarangValidator {
         if (bersih.isEmpty()) return "Harga wajib diisi"
         val angka = bersih.toLongOrNull() ?: return "Harga harus berupa angka"
         if (angka <= 0L) return "Harga harus lebih dari 0"
+        if (angka > HARGA_MAKS) return "Harga maksimal Rp 100.000.000"
         return null
     }
 

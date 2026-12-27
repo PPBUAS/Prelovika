@@ -97,4 +97,14 @@ class BarangValidatorTest {
     fun ubahHargaKeAngka_hargaTidakValid_mengembalikanNull() {
         assertNull(BarangValidator.ubahHargaKeAngka("abc"))
     }
+
+    @Test
+    fun hargaTepatBatasAtas_lolos() {
+        assertNull(validasi(harga = "100000000").errorHarga)
+    }
+
+    @Test
+    fun hargaMelebihiBatasAtas_ditolak() {
+        assertEquals("Harga maksimal Rp 100.000.000", validasi(harga = "100000001").errorHarga)
+    }
 }
