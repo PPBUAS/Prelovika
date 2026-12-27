@@ -13,7 +13,7 @@ service cloud.firestore {
 
     function barangValid(data) {
       return data.judul is string && data.judul.size() > 0
-          && data.harga is number && data.harga > 0
+          && data.harga is number && data.harga > 0 && data.harga <= 100000000
           && data.status in ['tersedia', 'terjual'];
     }
 
