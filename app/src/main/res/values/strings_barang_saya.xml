@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="label_barang_saya">Barang Saya</string>
+    <string name="label_edit_barang">Edit Barang</string>
+    <string name="barang_saya_kosong">Kamu belum memposting barang.</string>
+    <string name="barang_saya_harga">Rp %1$s</string>
+    <string name="status_tersedia">Tersedia</string>
+    <string name="status_terjual">Terjual</string>
+    <string name="aksi_terjual">Tandai terjual</string>
+    <string name="aksi_edit">Edit</string>
+    <string name="aksi_hapus">Hapus</string>
+    <string name="aksi_batal">Batal</string>
+    <string name="aksi_coba_lagi">Coba lagi</string>
+    <string name="terjual_judul">Tandai barang terjual?</string>
+    <string name="terjual_ya">Sudah terjual</string>
+    <string name="hapus_judul">Hapus barang ini?</string>
+    <string name="edit_tombol_simpan">Simpan perubahan</string>
+    <string name="edit_berhasil">Perubahan disimpan</string>
+</resources>

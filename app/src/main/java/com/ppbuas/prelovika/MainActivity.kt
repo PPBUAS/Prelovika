@@ -57,6 +57,9 @@ class MainActivity : AppCompatActivity() {
             if (item.itemId == R.id.action_keluar) {
                 tampilkanDialogKeluar()
                 true
+            } else if (item.itemId == R.id.action_barang_saya) {
+                navController.navigate(R.id.action_global_ke_barang_saya)
+                true
             } else {
                 false
             }
@@ -68,6 +71,9 @@ class MainActivity : AppCompatActivity() {
             // Layar Masuk tanpa bilah atas. Menu Keluar hanya untuk pengguna yang sudah masuk.
             toolbar.visibility = if (layarMasuk) View.GONE else View.VISIBLE
             toolbar.menu.findItem(R.id.action_keluar)?.isVisible = !layarAuth
+            // Untuk sementara Barang Saya dibuka dari layar Posting (Beranda belum ada).
+            toolbar.menu.findItem(R.id.action_barang_saya)?.isVisible =
+                !layarAuth && tujuan.id == R.id.postBarangFragment
         }
     }
 

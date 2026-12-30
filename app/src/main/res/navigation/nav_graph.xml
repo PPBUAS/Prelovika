@@ -44,4 +44,29 @@
         android:label="@string/label_posting_barang"
         tools:layout="@layout/fragment_post_barang" />
 
+    <action
+        android:id="@+id/action_global_ke_barang_saya"
+        app:destination="@id/barangSayaFragment"
+        app:launchSingleTop="true" />
+
+    <fragment
+        android:id="@+id/barangSayaFragment"
+        android:name="com.ppbuas.prelovika.ui.barangsaya.BarangSayaFragment"
+        android:label="@string/label_barang_saya"
+        tools:layout="@layout/fragment_barang_saya">
+        <action
+            android:id="@+id/action_barang_saya_to_edit"
+            app:destination="@id/editBarangFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editBarangFragment"
+        android:name="com.ppbuas.prelovika.ui.barangsaya.EditBarangFragment"
+        android:label="@string/label_edit_barang"
+        tools:layout="@layout/fragment_post_barang">
+        <argument
+            android:name="barangId"
+            app:argType="string" />
+    </fragment>
+
 </navigation>
