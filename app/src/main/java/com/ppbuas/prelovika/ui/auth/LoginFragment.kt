@@ -101,9 +101,8 @@ class LoginFragment : Fragment() {
         }
     }
 
-    // TODO: ganti tujuan ke Beranda setelah layar Beranda tersedia.
     private fun keLayarUtama() {
-        findNavController().navigate(R.id.action_login_to_posting)
+        findNavController().navigate(R.id.action_login_to_home)
     }
 
     override fun onDestroyView() {

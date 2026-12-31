@@ -11,6 +11,10 @@
         app:popUpTo="@id/nav_graph"
         app:popUpToInclusive="true" />
 
+    <action
+        android:id="@+id/action_global_ke_barang_saya"
+        app:destination="@id/barangSayaFragment" />
+
     <fragment
         android:id="@+id/loginFragment"
         android:name="com.ppbuas.prelovika.ui.auth.LoginFragment"
@@ -20,8 +24,8 @@
             android:id="@+id/action_login_to_register"
             app:destination="@id/registerFragment" />
         <action
-            android:id="@+id/action_login_to_posting"
-            app:destination="@id/postBarangFragment"
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/homeFragment"
             app:popUpTo="@id/loginFragment"
             app:popUpToInclusive="true" />
     </fragment>
@@ -32,10 +36,20 @@
         android:label="@string/label_daftar"
         tools:layout="@layout/fragment_register">
         <action
-            android:id="@+id/action_register_to_posting"
-            app:destination="@id/postBarangFragment"
+            android:id="@+id/action_register_to_home"
+            app:destination="@id/homeFragment"
             app:popUpTo="@id/loginFragment"
             app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.ppbuas.prelovika.ui.home.HomeFragment"
+        android:label="@string/label_beranda"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_posting"
+            app:destination="@id/postBarangFragment" />
     </fragment>
 
     <fragment
@@ -43,11 +57,6 @@
         android:name="com.ppbuas.prelovika.ui.posting.PostBarangFragment"
         android:label="@string/label_posting_barang"
         tools:layout="@layout/fragment_post_barang" />
-
-    <action
-        android:id="@+id/action_global_ke_barang_saya"
-        app:destination="@id/barangSayaFragment"
-        app:launchSingleTop="true" />
 
     <fragment
         android:id="@+id/barangSayaFragment"
@@ -63,10 +72,6 @@
         android:id="@+id/editBarangFragment"
         android:name="com.ppbuas.prelovika.ui.barangsaya.EditBarangFragment"
         android:label="@string/label_edit_barang"
-        tools:layout="@layout/fragment_post_barang">
-        <argument
-            android:name="barangId"
-            app:argType="string" />
-    </fragment>
+        tools:layout="@layout/fragment_post_barang" />
 
 </navigation>

@@ -46,9 +46,8 @@ class MainActivity : AppCompatActivity() {
         navController = navHost.navController
 
         // Layar tingkat atas tidak menampilkan panah kembali.
-        // TODO: tambahkan Beranda ke daftar ini setelah layar Beranda tersedia.
         val konfigurasi = AppBarConfiguration(
-            setOf(R.id.loginFragment, R.id.postBarangFragment)
+            setOf(R.id.loginFragment, R.id.homeFragment)
         )
         toolbar.setupWithNavController(navController, konfigurasi)
 
