@@ -72,7 +72,8 @@ class MainActivity : AppCompatActivity() {
             toolbar.menu.findItem(R.id.action_keluar)?.isVisible = !layarAuth
             // Untuk sementara Barang Saya dibuka dari layar Posting (Beranda belum ada).
             toolbar.menu.findItem(R.id.action_barang_saya)?.isVisible =
-                !layarAuth && tujuan.id == R.id.postBarangFragment
+                !layarAuth && (tujuan.id == R.id.homeFragment || tujuan.id == R.id.postBarangFragment)
+
         }
     }
 
