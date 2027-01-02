@@ -37,7 +37,7 @@
                         android:background="?attr/colorErrorContainer"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
-                        android:text="TERJUAL"
+                        android:text="@string/detail_terjual"
                         android:textColor="?attr/colorOnErrorContainer"
                         android:textStyle="bold"
                         android:visibility="gone" />
@@ -45,7 +45,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Nama Barang"
+                        android:text="@string/detail_nama_barang"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
                     <TextView
@@ -65,7 +65,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Harga"
+                        android:text="@string/detail_harga"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
                     <TextView
@@ -95,7 +95,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Informasi Barang"
+                        android:text="@string/detail_informasi_barang"
                         android:textAppearance="?attr/textAppearanceTitleSmall"
                         android:textStyle="bold" />
 
@@ -109,7 +109,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Kategori"
+                            android:text="@string/detail_kategori"
                             android:textColor="?attr/colorOnSurfaceVariant" />
 
                         <TextView
@@ -136,7 +136,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Kondisi"
+                            android:text="@string/detail_kondisi"
                             android:textColor="?attr/colorOnSurfaceVariant" />
 
                         <TextView
@@ -170,7 +170,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Diposting"
+                                android:text="@string/detail_diposting"
                                 android:textColor="?attr/colorOnSurfaceVariant" />
 
                             <TextView
@@ -201,7 +201,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Deskripsi"
+                        android:text="@string/detail_deskripsi"
                         android:textAppearance="?attr/textAppearanceTitleSmall"
                         android:textStyle="bold" />
 
@@ -246,7 +246,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Penjual"
+                            android:text="@string/detail_penjual"
                             android:textColor="?attr/colorOnSurfaceVariant" />
 
                         <TextView
@@ -258,6 +258,24 @@
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/tvInfoMilikSendiri"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="@string/detail_milik_sendiri"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnChat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/detail_chat_penjual"
+                android:visibility="gone" />
         </LinearLayout>
     </ScrollView>
 
@@ -289,6 +307,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Coba lagi" />
+            android:text="@string/aksi_coba_lagi" />
     </LinearLayout>
 </FrameLayout>
