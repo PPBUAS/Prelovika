@@ -49,6 +49,9 @@ class BarangSayaAdapter(
             )
 
             binding.btnTerjual.isVisible = !terjual
+            // Barang terjual bersifat final: tidak bisa diedit atau dihapus.
+            binding.btnEdit.isVisible = !terjual
+            binding.btnHapus.isVisible = !terjual
             binding.btnTerjual.isEnabled = tombolAktif
             binding.btnEdit.isEnabled = tombolAktif
             binding.btnHapus.isEnabled = tombolAktif
