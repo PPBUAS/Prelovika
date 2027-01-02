@@ -26,6 +26,7 @@ service cloud.firestore {
 
     // Semua pengguna yang sudah login boleh melihat barang.
     // Hanya penjualnya yang boleh membuat, mengubah, dan menghapus.
+    // Barang yang sudah terjual bersifat final: tidak bisa diubah atau dihapus lagi.
     match /barang/{barangId} {
       allow read: if masuk();
       allow create: if masuk()
@@ -35,8 +36,10 @@ service cloud.firestore {
       allow update: if masuk()
           && resource.data.penjualId == request.auth.uid
           && request.resource.data.penjualId == resource.data.penjualId
+          && resource.data.status == 'tersedia'
           && barangValid(request.resource.data);
-      allow delete: if masuk() && resource.data.penjualId == request.auth.uid;
+      allow delete: if masuk() && resource.data.penjualId == request.auth.uid
+          && resource.data.status == 'tersedia';
     }
 
     // Percakapan: hanya dua peserta (pesertaIds) yang boleh mengaksesnya.
