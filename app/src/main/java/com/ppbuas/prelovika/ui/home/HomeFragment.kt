@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.os.bundleOf
+import com.ppbuas.prelovika.ui.detail.DetailFragment
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResultListener
@@ -29,7 +31,12 @@ class HomeFragment : Fragment() {
         HomeViewModelFactory(FirestoreBarangRepository())
     }
 
-    private val barangAdapter = BarangAdapter()
+    private val barangAdapter = BarangAdapter { barang ->
+        findNavController().navigate(
+            R.id.action_home_to_detail,
+            bundleOf(DetailFragment.ARG_BARANG_ID to barang.id)
+        )
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

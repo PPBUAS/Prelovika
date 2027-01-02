@@ -9,7 +9,9 @@ import com.ppbuas.prelovika.data.model.Barang
 import com.ppbuas.prelovika.databinding.ItemBarangBinding
 import com.ppbuas.prelovika.ui.common.keRupiah
 
-class BarangAdapter : ListAdapter<Barang, BarangAdapter.BarangViewHolder>(Diff) {
+class BarangAdapter(
+    private val onItemClick: (Barang) -> Unit
+) : ListAdapter<Barang, BarangAdapter.BarangViewHolder>(Diff) {
 
     class BarangViewHolder(val binding: ItemBarangBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -25,6 +27,7 @@ class BarangAdapter : ListAdapter<Barang, BarangAdapter.BarangViewHolder>(Diff) 
             tvHarga.text = barang.harga.keRupiah()
             tvMeta.text = "${barang.kategori} • ${barang.kondisi}"
             tvPenjual.text = "Penjual: ${barang.namaPenjual}"
+            root.setOnClickListener { onItemClick(barang) }
         }
     }
 
