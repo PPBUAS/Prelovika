@@ -46,9 +46,8 @@ class MainActivity : AppCompatActivity() {
         navController = navHost.navController
 
         // Layar tingkat atas tidak menampilkan panah kembali.
-        // TODO: tambahkan Beranda ke daftar ini setelah layar Beranda tersedia.
         val konfigurasi = AppBarConfiguration(
-            setOf(R.id.loginFragment, R.id.postBarangFragment)
+            setOf(R.id.loginFragment, R.id.homeFragment)
         )
         toolbar.setupWithNavController(navController, konfigurasi)
 
@@ -71,9 +70,9 @@ class MainActivity : AppCompatActivity() {
             // Layar Masuk tanpa bilah atas. Menu Keluar hanya untuk pengguna yang sudah masuk.
             toolbar.visibility = if (layarMasuk) View.GONE else View.VISIBLE
             toolbar.menu.findItem(R.id.action_keluar)?.isVisible = !layarAuth
-            // Untuk sementara Barang Saya dibuka dari layar Posting (Beranda belum ada).
+            // Barang Saya dibuka lewat menu bilah atas dari Beranda dan layar Posting.
             toolbar.menu.findItem(R.id.action_barang_saya)?.isVisible =
-                !layarAuth && tujuan.id == R.id.postBarangFragment
+                !layarAuth && (tujuan.id == R.id.homeFragment || tujuan.id == R.id.postBarangFragment)
         }
     }
 

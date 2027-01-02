@@ -99,8 +99,7 @@ class RegisterFragment : Fragment() {
         if (state.berhasil) {
             viewModel.statusSudahDitangani()
             // Setelah daftar, Firebase otomatis menganggap pengguna sudah masuk.
-            // TODO: ganti tujuan ke Beranda setelah layar Beranda tersedia.
-            findNavController().navigate(R.id.action_register_to_posting)
+            findNavController().navigate(R.id.action_register_to_home)
         }
     }
 

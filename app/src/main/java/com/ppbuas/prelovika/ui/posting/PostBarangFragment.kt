@@ -16,6 +16,10 @@ import com.google.firebase.auth.FirebaseAuth
 import com.ppbuas.prelovika.data.repository.FirestoreBarangRepository
 import com.ppbuas.prelovika.databinding.FragmentPostBarangBinding
 import kotlinx.coroutines.launch
+import androidx.core.os.bundleOf
+import androidx.fragment.app.setFragmentResult
+import androidx.navigation.fragment.findNavController
+import com.ppbuas.prelovika.ui.home.HomeFragment
 
 class PostBarangFragment : Fragment() {
 
@@ -87,7 +91,8 @@ class PostBarangFragment : Fragment() {
             Toast.makeText(requireContext(), "Barang berhasil diposting", Toast.LENGTH_SHORT).show()
             kosongkanForm()
             viewModel.statusSudahDitangani()
-            // TODO: kembali ke Beranda lewat Navigation Component (menunggu graph dari peran A)
+            setFragmentResult(HomeFragment.KUNCI_POSTING_SELESAI, bundleOf())
+            findNavController().popBackStack()
         }
     }
 

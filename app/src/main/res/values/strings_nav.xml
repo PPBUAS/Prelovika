@@ -8,4 +8,5 @@
     <string name="keluar_pesan">Kamu perlu masuk lagi untuk memakai aplikasi.</string>
     <string name="keluar_ya">Keluar</string>
     <string name="keluar_batal">Batal</string>
+    <string name="label_beranda">Beranda</string>
 </resources>
