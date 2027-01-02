@@ -9,4 +9,5 @@
     <string name="keluar_ya">Keluar</string>
     <string name="keluar_batal">Batal</string>
     <string name="label_beranda">Beranda</string>
+    <string name="label_detail_barang">Detail Barang</string>
 </resources>

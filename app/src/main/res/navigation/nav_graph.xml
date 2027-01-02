@@ -52,6 +52,19 @@
         <action
             android:id="@+id/action_home_to_posting"
             app:destination="@id/postBarangFragment" />
+        <action
+            android:id="@+id/action_home_to_detail"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.ppbuas.prelovika.ui.detail.DetailFragment"
+        android:label="@string/label_detail_barang"
+        tools:layout="@layout/fragment_detail">
+        <argument
+            android:name="barangId"
+            app:argType="string" />
     </fragment>
 
     <fragment
