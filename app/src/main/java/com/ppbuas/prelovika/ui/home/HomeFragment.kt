@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.os.bundleOf
-import com.ppbuas.prelovika.ui.detail.DetailFragment
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResultListener
@@ -20,6 +19,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.ppbuas.prelovika.R
 import com.ppbuas.prelovika.data.repository.FirestoreBarangRepository
 import com.ppbuas.prelovika.databinding.FragmentHomeBinding
+import com.ppbuas.prelovika.ui.detail.DetailFragment
 import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment() {

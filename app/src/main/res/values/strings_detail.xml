@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detail_nama_barang">Nama Barang</string>
+    <string name="detail_harga">Harga</string>
+    <string name="detail_informasi_barang">Informasi Barang</string>
+    <string name="detail_kategori">Kategori</string>
+    <string name="detail_kondisi">Kondisi</string>
+    <string name="detail_diposting">Diposting</string>
+    <string name="detail_deskripsi">Deskripsi</string>
+    <string name="detail_penjual">Penjual</string>
+    <string name="detail_terjual">TERJUAL</string>
+    <string name="detail_tanpa_deskripsi">Tidak ada deskripsi.</string>
+    <string name="home_kosong">Belum ada barang yang dijual.\nTekan tombol + untuk memposting barang pertama.</string>
+    <string name="home_posting_barang">Posting barang</string>
+
+</resources>

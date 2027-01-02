@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detail_chat_penjual">Chat Penjual</string>
+    <string name="detail_membuka_chat">Membuka chat...</string>
+    <string name="detail_milik_sendiri">Ini barang milik Anda.</string>
+    <string name="detail_chat_belum_tersedia">Percakapan siap (id: %1$s). Layar chat belum tersedia.</string>
+</resources>
