@@ -61,12 +61,14 @@ class DetailFragment : Fragment() {
             binding.tvStatusTerjual.isVisible = state.terjual
             binding.tvJudul.text = barang.judul
             binding.tvHarga.text = barang.harga.keRupiah()
-            binding.tvKategori.text = "Kategori: ${barang.kategori}"
-            binding.tvKondisi.text = "Kondisi: ${barang.kondisi}"
-            binding.tvTanggal.isVisible = barang.dibuatPada > 0
-            binding.tvTanggal.text = "Diposting: ${barang.dibuatPada.keTanggal()}"
+            binding.tvKategori.text = barang.kategori
+            binding.tvKondisi.text = barang.kondisi
+            binding.rowTanggal.isVisible = barang.dibuatPada > 0
+            binding.tvTanggal.text = barang.dibuatPada.keTanggal()
             binding.tvDeskripsi.text = barang.deskripsi.ifBlank { "Tidak ada deskripsi." }
             binding.tvPenjual.text = barang.namaPenjual
+            binding.tvInisialPenjual.text =
+                barang.namaPenjual.trim().firstOrNull()?.uppercase() ?: "?"
         }
     }
 
